@@ -3,7 +3,7 @@ titulo: "Salir del rol: ejercicio para una relación que te achica"
 descripcion: "Ejercicio gratis para entender por qué te sientes pequeño frente a alguien, qué papel te toca y cómo empezar a tratarle como a cualquier otra persona."
 h1: "Cómo salir de un rol que te achica"
 lead: "Hay personas con las que eres adulto hasta que abren la boca. Este ejercicio te ayuda a ver qué papel te toca con una de ellas y qué esperas conseguir."
-actualizado: 2026-12-16
+actualizado: 2026-12-17
 ej: e7
 responde: "4 preguntas y una escala"
 concepto: fantasia-curativa-y-rol-yo
@@ -45,5 +45,7 @@ Puede haber buenas razones. Quizás dependes de esa persona para vivir o trabaja
 **Si esa persona te amenaza, te controla o te ha agredido, no practiques esto con ella.** Cambiar de conducta puede aumentar el riesgo. Busca primero orientación especializada en tu país.
 
 ## Para seguir
+
+Si esa persona es tu madre o tu padre, lee [cómo poner límites a tus padres](/como-poner-limites-a-tus-padres/), con frases para situaciones concretas.
 
 Si al escribir notaste miedo, rabia o rechazo que no esperabas, el ejercicio 8 te ayuda a ponerle palabras a [los sentimientos ocultos](/ejercicios/sentimientos-ocultos/).

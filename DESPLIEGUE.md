@@ -65,7 +65,7 @@ Ya están activas con Cloudflare Web Analytics. Para verlas, entra a **Web Analy
 - [ ] Entrar a [Search Console](https://search.google.com/search-console), elegir **Prefijo de la URL** y escribir la dirección completa del sitio.
 - [ ] Elegir la verificación por **etiqueta HTML**. Copiar solo el valor de `content`, pegarlo en `GOOGLE` dentro de `src/consts.mjs`, subir el cambio, esperar el despliegue y pulsar **Verificar**.
 - [ ] En **Sitemaps**, enviar `sitemap-index.xml`.
-- [ ] En **Inspección de URLs**, solicitar la indexación de la home, `/cuaderno/` y los cuatro artículos.
+- [ ] En **Inspección de URLs**, solicitar la indexación de la home, `/cuaderno/` y los siete artículos.
 - [ ] Opcional: importar el sitio en [Bing Webmaster Tools](https://www.bing.com/webmasters) desde Search Console.
 
 ### Prueba de resultados enriquecidos

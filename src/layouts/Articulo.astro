@@ -25,7 +25,7 @@ const fecha = d.actualizado.toLocaleDateString('es-CL', { day: 'numeric', month:
       <article class="papel">
         <section class="breve" aria-labelledby="breve-t"><h2 id="breve-t">En breve</h2><ul>{d.breve.map((b) => <li>{b}</li>)}</ul></section>
         <div class="prosa"><slot /></div>
-        <p class="firma">Publicado por {AUTOR}, a partir de los conceptos de <cite>{LIBRO.titulo}</cite>, de {LIBRO.autora}. Actualizado el {fecha}. Es contenido divulgativo, sin revisión clínica. <a href="/aviso-legal/">Cómo se hizo este sitio</a></p>
+        <p class="firma">Publicado por {AUTOR}, un sitio inspirado en <cite>{LIBRO.titulo}</cite>, de {LIBRO.autora}. Actualizado el {fecha}. Es contenido divulgativo, sin revisión clínica. <a href="/aviso-legal/">Cómo se hizo este sitio</a></p>
       </article>
       <div class="despues">
         {d.ejercicios.map((e) => <Abrir ej={e} />)}

@@ -3,7 +3,7 @@ titulo: "Infancia con padres inmaduros: ejercicio para mirarla"
 descripcion: "Ejercicio gratis para reconocer cómo viviste tu infancia con padres emocionalmente inmaduros: ser visto, clima en casa, roles y lo que quedó en ti."
 h1: "Cómo viviste tu infancia: ejercicio de 15 frases"
 lead: "El primer ejercicio mira a tus padres. Este te mira a ti: qué se sentía estar ahí, qué tuviste que adivinar y qué te quedó dentro."
-actualizado: 2026-12-16
+actualizado: 2026-12-17
 ej: e2
 responde: "15 frases por persona"
 concepto: que-es-un-padre-emocionalmente-inmaduro
@@ -11,7 +11,7 @@ concepto: que-es-un-padre-emocionalmente-inmaduro
 
 ## Por qué mirar tu lado
 
-Hay recuerdos que no parecen graves cuando los cuentas. Nadie te pegó, nadie se fue. Solo que hablabas y nadie levantaba la vista. Como no hay una escena terrible que mostrar, es fácil concluir que exageras.
+Hay recuerdos que no parecen graves cuando los cuentas. Nadie te pegó, nadie se fue. Solo que hablabas y nadie levantaba la vista. Como no hay una escena terrible que mostrar, es fácil concluir que exageras. Le pasa a mucha gente que creció con un [padre o una madre ausente emocionalmente](/padre-ausente-emocionalmente/).
 
 La inmadurez emocional se nota en el efecto que deja. Por eso aquí no evalúas a la otra persona: marcas si lo que describe cada frase se parece a tu experiencia con ella.
 
@@ -21,7 +21,7 @@ La inmadurez emocional se nota en el efecto que deja. Por eso aquí no evalúas 
 
 **Clima emocional del hogar.** Todos pendientes del humor de alguien y tú intentando adivinar qué quería.
 
-**Roles y límites.** Quién cuidaba a quién, cuánta privacidad tenías y si había un hijo favorito.
+**Roles y límites.** Quién cuidaba a quién, cuánta privacidad tenías y si había un hijo favorito. Si el que cuidaba eras tú, lee sobre [parentificación](/parentificacion/).
 
 **Lo que quedó en mí.** Culpa, vergüenza, rabia guardada o la sensación de que decir la verdad era inútil.
 

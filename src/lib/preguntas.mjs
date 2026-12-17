@@ -14,9 +14,10 @@ export const PREGUNTAS = [
   ]],
   ['Sobre el tema', [
     { p: '¿Inmaduro emocionalmente es lo mismo que narcisista?', r: ['No. El trastorno narcisista de la personalidad es un diagnóstico clínico. La inmadurez emocional describe una forma de relacionarse, con poca empatía y poca reflexión sobre uno mismo, que puede aparecer en personas muy distintas.'], enlace: ['/que-es-un-padre-emocionalmente-inmaduro/', 'Qué es un padre emocionalmente inmaduro'] },
-    { p: '¿Puede cambiar una madre o un padre emocionalmente inmaduro?', r: ['Puede, si reconoce su parte y quiere trabajar en ello. No depende de que tú lo expliques mejor. Suele ayudar más decidir cómo quieres relacionarte con la persona que es hoy.'] },
+    { p: '¿Puede cambiar una madre o un padre emocionalmente inmaduro?', r: ['Puede, si reconoce su parte y quiere trabajar en ello. No depende de que tú lo expliques mejor. Suele ayudar más decidir cómo quieres relacionarte con la persona que es hoy.'], enlace: ['/como-poner-limites-a-tus-padres/', 'Cómo poner límites a tus padres'] },
     { p: '¿Tengo que cortar el contacto con mis padres?', r: ['No hay una respuesta válida para todos. Hay quienes ponen límites y siguen cerca, quienes toman distancia un tiempo y quienes se alejan. Si hay violencia o miedo, tu seguridad va primero y conviene buscar apoyo especializado.'] },
     { p: '¿Y si yo también soy así con mis hijos?', r: ['Preguntártelo ya es una forma de mirarte. Nadie cría sin equivocarse, y reparar cuenta mucho: decir «me pasé, perdón» y hacerlo distinto la próxima vez. Si te cuesta sostenerlo, la terapia puede ayudarte.'] },
+    { p: '¿Puedo descargar aquí el libro en PDF?', r: ['No. El libro tiene derechos de autor y no lo compartimos. Puedes comprarlo o preguntar por él en tu biblioteca pública; algunas también prestan libros digitales. Lo que sí es gratis en este sitio son los 10 ejercicios y los artículos, que son redacción propia.'], enlace: ['/cuaderno/', 'Abrir el cuaderno gratis'] },
     { p: '¿Necesito leer el libro para hacer los ejercicios?', r: ['No. Cada ejercicio se explica solo. Pero si el tema te toca, el libro de Lindsay C. Gibson lo desarrolla con mucha más profundidad.'], enlace: ['https://www.editorialsirio.com/hijos-adultos-de-padres-emocionalmente-inmaduros/', 'Ver el libro en Editorial Sirio'] },
   ]],
 ];

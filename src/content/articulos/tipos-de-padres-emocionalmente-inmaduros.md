@@ -6,7 +6,7 @@ corto: "Los 4 tipos de padres"
 resumen: "Emocional, impulsado, pasivo y que rechaza: cómo se ve cada uno y qué deja."
 lead: "Uno explota, otro exige, otro mira hacia el lado y otro cierra la puerta. Por fuera no se parecen, pero con todos cuesta sentirse visto."
 orden: 2
-actualizado: 2026-12-16
+actualizado: 2026-12-17
 ejercicios: ["e3"]
 breve:
   - "Lindsay C. Gibson distingue cuatro tipos: emocional, impulsado, pasivo y que rechaza."
@@ -32,7 +32,7 @@ Vive a merced de lo que siente. Un día te busca a cada rato y al siguiente no t
 
 **Una escena:** llegas contento con una noticia. Está llorando en la cocina. Guardas la noticia y pones agua a hervir.
 
-**Lo que puede quedar:** un radar muy fino para el ánimo ajeno y poca costumbre de preguntarte cómo estás tú. También miedo a las discusiones, porque en tu casa podían terminar en cualquier cosa.
+**Lo que puede quedar:** un radar muy fino para el ánimo ajeno y poca costumbre de preguntarte cómo estás tú. También miedo a las discusiones, porque en tu casa podían terminar en cualquier cosa. Cuando el hijo se vuelve el consuelo de su padre o su madre, se habla de [parentificación](/parentificacion/).
 
 **Lo que puede ayudar:** recordar que acompañar una emoción no obliga a arreglarla. Puedes decir «veo que estás mal, te llamo mañana» y cortar.
 
@@ -62,7 +62,7 @@ Su mensaje es «no me molestes». Puede ser frío, burlón o irritable. La casa 
 
 **Una escena:** golpeas la puerta para preguntar algo. «¿Qué quieres ahora?». Dices «nada» y te vas.
 
-**Lo que puede quedar:** pedir disculpas antes de hablar, rendirte rápido cuando necesitas algo y sentir que estorbas, incluso con gente que te invita.
+**Lo que puede quedar:** pedir disculpas antes de hablar, rendirte rápido cuando necesitas algo y sentir que estorbas, incluso con gente que te invita. Se parece a lo que deja un [padre ausente emocionalmente](/padre-ausente-emocionalmente/).
 
 **Lo que puede ayudar:** practicar peticiones pequeñas con personas seguras. Pedir un vaso de agua, un favor de diez minutos, una opinión.
 
@@ -76,7 +76,7 @@ También es frecuente que se formen parejas que se compensan, como una figura em
 
 Sirve para dejar de intentar lo mismo esperando otro resultado. Con alguien emocional, razonar en plena crisis rara vez funciona. Con alguien impulsado, pedir aprobación abre otra ronda de correcciones. Con alguien pasivo, conviene no contar con que intervenga. Con alguien que rechaza, insistir suele aumentar la distancia.
 
-No necesitas que cambie para cambiar tú la forma de acercarte. A veces eso significa conversaciones más cortas, temas más seguros o visitas con hora de término.
+No necesitas que cambie para cambiar tú la forma de acercarte. A veces eso significa conversaciones más cortas, temas más seguros o visitas con hora de término. En [cómo poner límites a tus padres](/como-poner-limites-a-tus-padres/) hay frases para empezar.
 
 Detrás de la insistencia suele haber una esperanza antigua: que esta vez sí te vea. El libro la llama [fantasía curativa](/fantasia-curativa-y-rol-yo/), y entenderla ayuda a soltar sin endurecerse.
 

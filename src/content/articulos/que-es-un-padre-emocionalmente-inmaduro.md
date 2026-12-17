@@ -1,12 +1,12 @@
 ---
-titulo: "Padre emocionalmente inmaduro: qué es y 8 señales"
+titulo: "Madre o padre emocionalmente inmaduro: 8 señales"
 descripcion: "Qué significa tener una madre o un padre emocionalmente inmaduro, 8 señales con ejemplos cotidianos, cómo afecta en la adultez y qué puedes hacer hoy."
 h1: "Qué es un padre emocionalmente inmaduro"
 corto: "Qué es un padre emocionalmente inmaduro"
 resumen: "Definición, ocho señales con ejemplos y qué puedes hacer hoy."
 lead: "Cumplía con lo práctico, pero no sabías qué hacer con tu tristeza cerca de él o de ella. Si eso te suena, este concepto puede ayudarte a ponerle nombre."
 orden: 1
-actualizado: 2026-12-16
+actualizado: 2026-12-17
 ejercicios: ["e1"]
 breve:
   - "Un padre emocionalmente inmaduro es un adulto al que le cuesta manejar lo que siente, ponerse en el lugar de sus hijos y mirar su propia conducta."
@@ -21,7 +21,7 @@ La Asociación Estadounidense de Psicología define la inmadurez emocional como 
 
 Un padre emocionalmente inmaduro suele resolver bien lo concreto: la comida, el colegio, el médico. Lo difícil viene después. Cuando el hijo llora sin motivo aparente, se enoja o cuenta algo que le da vergüenza, el adulto no sabe quedarse. Cambia de tema, se ofende, da un sermón o termina hablando de sí mismo.
 
-Por eso muchas personas crecen con una sensación confusa. «No me faltó nada» y «me sentía solo» pueden ser verdad a la vez.
+Por eso muchas personas crecen con una sensación confusa. «No me faltó nada» y «me sentía solo» pueden ser verdad a la vez. Así se vive tener un [padre o una madre ausente emocionalmente](/padre-ausente-emocionalmente/).
 
 ## Señales de un padre emocionalmente inmaduro
 
@@ -56,7 +56,7 @@ No hay un resultado único, y muchas de estas cosas tienen también otras causas
 
 - Sentirse solos incluso con gente que los quiere.
 - Pedir perdón por molestar, también cuando no molestan.
-- Adivinar lo que los demás necesitan y no saber qué necesitan ellos.
+- Adivinar lo que los demás necesitan y no saber qué necesitan ellos, algo común cuando de niño [te tocó cuidar a tus padres](/parentificacion/).
 - Elegir relaciones donde hay que ganarse el afecto.
 - Sentir culpa al poner un límite o al descansar.
 
@@ -68,7 +68,7 @@ Detrás suele haber dos formas de adaptarse: hacerse cargo de todo o buscar afue
 
 **Ajusta lo que esperas de cada conversación.** Si tu padre nunca ha podido hablar de lo que siente, quizás el almuerzo del domingo no sea el momento en que lo logre. Puedes decidir de qué hablas, cuánto rato y qué te guardas para alguien que sí sepa escuchar.
 
-**Deja de explicarte hasta el cansancio.** Una frase clara y corta cuida más tu energía que un argumento perfecto.
+**Deja de explicarte hasta el cansancio.** Una frase clara y corta cuida más tu energía que un argumento perfecto. Aquí tienes [12 frases para poner límites a tus padres](/como-poner-limites-a-tus-padres/).
 
 **Busca reciprocidad en otros lugares.** Amistades, pareja, grupos o terapia pueden darte la experiencia de ser escuchado que no tuviste.
 

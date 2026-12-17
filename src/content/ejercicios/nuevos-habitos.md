@@ -3,7 +3,7 @@ titulo: "Hábitos para relacionarte mejor: 18 ideas para practicar"
 descripcion: "Ejercicio gratis para hijos adultos de padres emocionalmente inmaduros: elige uno o dos hábitos para pedir ayuda, poner límites y cuidarte mejor."
 h1: "Nuevos hábitos para relacionarte de otra manera"
 lead: "Dieciocho hábitos concretos, de los que eliges uno o dos. Entender tu historia ayuda; practicar algo distinto es lo que la mueve."
-actualizado: 2026-12-16
+actualizado: 2026-12-17
 ej: e10
 responde: "Eliges 1 o 2 de 18"
 concepto: internalizador-vs-externalizador
@@ -39,7 +39,7 @@ Un hábito general se olvida. Dale un momento, una persona y una frase:
 
 ## Qué esperar
 
-Al principio puede sentirse mal. Poner un límite y sentir culpa no prueba que el límite esté equivocado, porque la culpa suele llegar por costumbre.
+Al principio puede sentirse mal. Poner un límite y sentir culpa no prueba que el límite esté equivocado, porque la culpa suele llegar por costumbre. Si tu hábito es ese, te pueden servir estas [frases para poner límites a tus padres](/como-poner-limites-a-tus-padres/).
 
 Algunas personas se alegrarán del cambio y otras lo resistirán, sobre todo si les servía tu papel anterior. Dales tiempo, pero no uses su comodidad como medida.
 

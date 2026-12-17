@@ -17,8 +17,8 @@ const uno = (h, re) => dec(h.match(re)?.[1] ?? '');
 const titulo = (p) => uno(p.html, /<title>(.*?)<\/title>/s);
 const desc = (p) => uno(p.html, /<meta name="description" content="(.*?)"/s);
 
-test('hay 21 páginas, una por ejercicio', () => {
-  assert.equal(paginas.length, 21);
+test('hay 24 páginas, una por ejercicio', () => {
+  assert.equal(paginas.length, 24);
   for (const e of EJERCICIOS) {
     const p = paginas.find((x) => x.ruta === `/ejercicios/${e.slug}/`);
     assert.ok(p, e.slug);
@@ -111,7 +111,7 @@ test('datos estructurados: el tipo correcto en cada página y fieles a lo visibl
     const g = grafo(p), de = (t) => g.filter((n) => n['@type'] === t);
     assert.equal(de('WebSite').length, 1, p.f);
     assert.equal(de('BreadcrumbList').length, p.ruta === '/' ? 0 : 1, p.f);
-    assert.equal(de('Article').length, /^\/ejercicios\/.+|padre|internalizador|fantasia/.test(p.ruta) ? 1 : 0, p.f);
+    assert.equal(de('Article').length, /^\/ejercicios\/.+|padre|internalizador|fantasia|parentificacion/.test(p.ruta) ? 1 : 0, p.f);
     assert.equal(de('FAQPage').length, p.ruta === '/preguntas-frecuentes/' ? 1 : 0, p.f);
     const h1 = dec(p.html.match(/<h1[^>]*>(.*?)<\/h1>/s)[1]);
     for (const a of de('Article')) { assert.equal(a.headline, h1); assert.match(a.datePublished, /^\d{4}-\d\d-\d\d$/); assert.ok(a.dateModified >= a.datePublished); }

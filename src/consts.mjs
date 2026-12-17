@@ -8,7 +8,7 @@ export const CONTACTO = '';  // Correo o URL pública. Si está vacío, las pág
 export const GOOGLE = '';    // Código de Search Console (solo el valor de content="…"). Ver DESPLIEGUE.md.
 // Identificador público de Cloudflare Web Analytics. Vacío = sin estadísticas. Nunca se carga en /cuaderno/.
 export const MEDICION = 'cda9c4bf927c4a6390ba97af6a87865f';
-export const ACTUALIZADO ='2026-12-16'; // Páginas sin fecha propia: home, cuaderno, preguntas, legales. Cámbiala al editarlas.
+export const ACTUALIZADO = '2026-12-17'; // Páginas sin fecha propia: home, cuaderno, preguntas, legales. Cámbiala al editarlas.
 export const IMAGEN = { src: '/compartir.png', ancho: 1200, alto: 630, alt: 'Etiqueta de un cuaderno escolar con el texto: Ejercicios para hijos adultos de padres emocionalmente inmaduros. Gratis y privado.' };
 export const LIBRO = {
   titulo: 'Hijos adultos de padres emocionalmente inmaduros',
