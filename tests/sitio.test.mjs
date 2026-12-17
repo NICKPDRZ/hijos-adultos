@@ -9,7 +9,7 @@ import { MEDICION, SITE_URL } from '../src/consts.mjs';
 // Única excepción a «nada de terceros»: el medidor sin cookies, que nunca va en el cuaderno.
 const MEDIDOR = /<script type="module" src="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js"[^>]*><\/script>/g;
 const D = new URL('../dist/', import.meta.url);
-const paginas = readdirSync(D, { recursive: true }).map((f) => f.replaceAll('\\', '/')).filter((f) => f.endsWith('.html'))
+const paginas = readdirSync(D, { recursive: true }).map((f) => f.replaceAll('\\', '/')).filter((f) => f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(f))
   .map((f) => ({ f, ruta: '/' + f.replace(/index\.html$/, ''), html: readFileSync(new URL(f, D), 'utf8') }))
   .map((p) => ({ ...p, medidores: p.html.match(MEDIDOR)?.length ?? 0, html: p.html.replace(MEDIDOR, '') }));
 const dec = (s) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
@@ -129,6 +129,10 @@ test('sitemap y robots.txt', () => {
   const r = readFileSync(new URL('robots.txt', D), 'utf8');
   assert.ok(r.includes(`Sitemap: ${SITE_URL}/sitemap-index.xml`));
   assert.ok(!/^Disallow: \//m.test(r));
+});
+
+test('el archivo de verificación de Google sigue publicado', () => {
+  assert.equal(readFileSync(new URL('google1005f21a7fa34fbc.html', D), 'utf8').trim(), 'google-site-verification: google1005f21a7fa34fbc.html');
 });
 
 test('cabeceras de seguridad: nada puede enviarse a otros sitios', () => {
