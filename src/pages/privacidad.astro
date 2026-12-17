@@ -1,0 +1,51 @@
+---
+import Simple from '../layouts/Simple.astro';
+import { CONTACTO } from '../consts.mjs';
+---
+<Simple titulo="Privacidad: tus respuestas no salen de tu navegador" descripcion="Qué guarda este sitio, dónde y cómo borrarlo. Sin cookies, sin registro y sin rastreadores publicitarios. Tus respuestas nunca se envían a un servidor." corto="Privacidad" h1="Tus respuestas no salen de tu navegador" lead="No tenemos base de datos, cuentas ni cookies. Aquí explicamos qué se guarda, dónde está y cómo borrarlo.">
+  <h2 id="respuestas">Tus respuestas del cuaderno</h2>
+  <p>Todo lo que marcas o escribes se guarda en el almacenamiento local de tu navegador (<i lang="en">localStorage</i>), dentro de tu dispositivo. No se envía a ningún servidor, así que no podemos leerlo, recuperarlo ni entregárselo a nadie.</p>
+  <p>Ten en cuenta que otra persona que use el mismo dispositivo y navegador podría abrir el cuaderno y verlo. Si es un equipo compartido, usa una ventana privada o borra tus datos al terminar. También se perderán si limpias los datos del navegador.</p>
+  <div class="caja" id="borrar-caja">
+    <h3>Borrar lo que guardaste en este navegador</h3>
+    <p id="borrar-estado" role="status">El cuaderno también tiene este botón en todas sus páginas.</p>
+    <p><button class="btn" type="button" id="abrir-borrar">Borrar todos mis datos</button></p>
+    <noscript><p>Para usar el botón necesitas JavaScript. También puedes borrar los datos de este sitio desde la configuración de tu navegador.</p></noscript>
+  </div>
+  <dialog id="borrar" aria-labelledby="borrar-t">
+    <h2 id="borrar-t">¿Borrar todas tus respuestas?</h2>
+    <p>Se eliminarán de este navegador y no podrás recuperarlas.</p>
+    <form method="dialog" class="acciones"><button class="btn" value="no" autofocus>Conservar</button><button class="btn peligro" value="si">Borrar todo</button></form>
+  </dialog>
+  <h2 id="cookies">Cookies y rastreadores</h2>
+  <p>No usamos cookies. No hay publicidad, píxeles de redes sociales, mapas de calor ni contenido cargado desde otras empresas. Las fuentes de texto están alojadas en este mismo sitio.</p>
+  <h2 id="estadisticas">Estadísticas de visitas</h2>
+  <p>Para saber si el sitio es útil, la única herramienta de medición que usamos es Cloudflare Web Analytics. Según Cloudflare, <a href="https://www.cloudflare.com/web-analytics/" rel="noopener">no usa cookies ni almacenamiento local, y no identifica a las personas</a> por su dirección IP o su navegador.</p>
+  <p>Los datos que muestra son agregados: páginas visitadas, país, sitio de origen, tipo de dispositivo, navegador, sistema operativo y velocidad de carga. Puede mostrar que alguien abrió el cuaderno, pero nunca lo que respondió. Cloudflare publica <a href="https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/" rel="noopener">la lista completa</a> (en inglés).</p>
+  <h2 id="alojamiento">Alojamiento</h2>
+  <p>El sitio está alojado en Cloudflare. Como cualquier servidor web, recibe datos técnicos, como tu dirección IP, para poder enviarte las páginas. Se rige por la <a href="https://www.cloudflare.com/es-es/privacypolicy/" rel="noopener">política de privacidad de Cloudflare</a>.</p>
+  <h2 id="ia">Si copias tu texto a una IA</h2>
+  <p>Al final del cuaderno puedes copiar un texto con tus resultados. Copiarlo no lo envía a ninguna parte. Pero si lo pegas en ChatGPT, Claude, Gemini u otra herramienta, esa empresa lo recibirá y aplicará su propia política.</p>
+  <p><strong>Ese texto incluye lo que escribiste.</strong> Revísalo antes, cambia los nombres y quita lo que prefieras no compartir.</p>
+  <h2 id="enlaces">Enlaces a otros sitios</h2>
+  <p>Enlazamos a la editorial del libro, a fuentes oficiales y a herramientas de IA. Al abrirlos, se aplican las reglas de esos sitios.</p>
+  <h2 id="cambios">Cambios</h2>
+  <p>Si algo de esto cambia, lo diremos en esta página. Última actualización: 16 de diciembre de 2026.{CONTACTO && <> Para dudas sobre privacidad, escribe a <a href={CONTACTO.includes('@') ? `mailto:${CONTACTO}` : CONTACTO}>{CONTACTO}</a>.</>}</p>
+</Simple>
+<script>
+  import { KEY } from '../lib/estado.mjs';
+  const $ = (id) => document.getElementById(id);
+  const di = (t) => { $('borrar-estado').textContent = t; };
+  $('abrir-borrar').addEventListener('click', () => {
+    try {
+      if (localStorage.getItem(KEY) === null) return di('No hay respuestas guardadas en este navegador.');
+    } catch { return di('Tu navegador bloquea el almacenamiento local, así que no hay nada guardado.'); }
+    $('borrar').returnValue = 'no';
+    $('borrar').showModal();
+  });
+  $('borrar').addEventListener('close', () => {
+    if ($('borrar').returnValue !== 'si') return;
+    localStorage.removeItem(KEY);
+    di('Listo. Tus datos se borraron de este navegador.');
+  });
+</script>

@@ -1,0 +1,4 @@
+---
+const { ruta } = Astro.props; // [[href, texto], …]; el último es la página actual
+---
+<nav class="migas" aria-label="Ruta"><ol>{ruta.map(([h, t], i) => <li>{i < ruta.length - 1 ? <a href={h}>{t}</a> : <span aria-current="page">{t}</span>}</li>)}</ol></nav>

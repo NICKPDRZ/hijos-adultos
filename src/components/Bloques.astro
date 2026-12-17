@@ -1,0 +1,13 @@
+---
+// Los 10 ejercicios agrupados por bloque. Enlaza a la página de cada ejercicio.
+import { BLOQUES, EJERCICIOS } from '../lib/datos.mjs';
+const { detalle = {} } = Astro.props;
+---
+<div class="bloques">
+  {Object.entries(BLOQUES).map(([id, nombre]) => (
+    <div data-bloque={id}>
+      <h3>{nombre}</h3>
+      <ol>{EJERCICIOS.filter((e) => e.b === id).map((e) => <li><a href={`/ejercicios/${e.slug}/`}><span class="n">{e.n}</span><span><b>{e.t}</b>{e.que}{detalle[e.id] && <small>{detalle[e.id]}</small>}</span></a></li>)}</ol>
+    </div>
+  ))}
+</div>

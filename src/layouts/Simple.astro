@@ -1,0 +1,13 @@
+---
+import Base from './Base.astro';
+import Migas from '../components/Migas.astro';
+import '../styles/paginas.css';
+const { titulo, descripcion, h1, lead, corto, datos } = Astro.props;
+const ruta = [['/', 'Inicio'], ['', corto]];
+---
+<Base titulo={titulo} descripcion={descripcion} ruta={ruta} datos={datos}>
+  <main id="contenido" tabindex="-1">
+    <div class="titular"><div class="ancho"><Migas ruta={ruta} /><h1>{h1}</h1><p class="lead">{lead}</p></div></div>
+    <div class="hoja"><div class="ancho lectura una"><article class="papel"><div class="prosa"><slot /></div></article><slot name="despues" /></div></div>
+  </main>
+</Base>

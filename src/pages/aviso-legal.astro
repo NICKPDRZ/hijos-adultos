@@ -1,0 +1,22 @@
+---
+import Simple from '../layouts/Simple.astro';
+import { AUTOR, AUTOR_URL, CONTACTO, LIBRO, SITE_NAME } from '../consts.mjs';
+---
+<Simple titulo="Aviso legal y cómo se hizo | Hijos Adultos" descripcion="Quién publica este sitio, cómo se escribieron los textos, su relación con el libro de Lindsay C. Gibson y los límites de los ejercicios." corto="Aviso legal" h1="Aviso legal y cómo se hizo este sitio" lead="Quién está detrás, de dónde salen los textos y qué no puede hacer este cuaderno por ti.">
+  <h2 id="limites">No es atención psicológica</h2>
+  <p>Este sitio ofrece información general y ejercicios de autoconocimiento. No diagnostica, no da tratamiento y no reemplaza a un profesional de la salud mental. Los resultados ordenan tus respuestas y no miden ninguna condición clínica.</p>
+  <p>Si estás en crisis, usa las <a href="#ayuda-t">líneas de ayuda al pie de esta página</a> o llama al número de emergencias de tu país.</p>
+  <h2 id="quien">Quién lo publica</h2>
+  <p>Es un proyecto independiente y gratuito{AUTOR !== SITE_NAME && <> de {AUTOR_URL ? <a href={AUTOR_URL}>{AUTOR}</a> : AUTOR}</>}. No es un servicio de salud. No tiene publicidad, no vende nada y no recibe comisiones.</p>
+  <h2 id="como">Cómo se hizo</h2>
+  <p>Las preguntas, los ejemplos y los artículos se redactaron para este sitio con ayuda de inteligencia artificial, a partir de los conceptos del libro y de las fuentes que cita cada página. No han pasado por una revisión clínica. Los porcentajes y sus cortes son propios y no provienen de un estudio.</p>
+  <p>Las líneas de ayuda se comprobaron una por una en la fuente que aparece junto a cada número.</p>
+  <h2 id="libro">Relación con el libro</h2>
+  <p>El cuaderno está inspirado en <cite>{LIBRO.titulo}</cite>, de {LIBRO.autora}. No reproduce su texto y no contiene los ejercicios oficiales. Ni la autora ni sus editoriales han participado, revisado o respaldado este proyecto.</p>
+  <p>Los derechos del libro pertenecen a sus titulares. Para leer la obra completa, puedes <a href={LIBRO.comprar} rel="noopener">comprarla en Editorial Sirio</a>.</p>
+  <h2 id="uso">Uso del contenido</h2>
+  <p>Puedes enlazar y compartir estas páginas, y usar el cuaderno para ti o en un espacio de acompañamiento. Si citas un texto, menciona el sitio.</p>
+  <p>Cuidamos que la información sea correcta, pero puede tener errores o quedar desactualizada. Antes de tomar una decisión importante sobre tu salud, consulta a un profesional.</p>
+  {CONTACTO && <><h2 id="contacto">Contacto</h2><p>¿Encontraste un error o un número que ya no funciona? Escribe a <a href={CONTACTO.includes('@') ? `mailto:${CONTACTO}` : CONTACTO}>{CONTACTO}</a>.</p></>}
+  <p>Última actualización: 16 de diciembre de 2026.</p>
+</Simple>

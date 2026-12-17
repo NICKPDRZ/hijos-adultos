@@ -1,0 +1,49 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import '../../styles/paginas.css';
+import { articulo } from '../../lib/datos-estructurados.mjs';
+import { BLOQUES, EJERCICIOS } from '../../lib/datos.mjs';
+export async function getStaticPaths() {
+  return (await getCollection('ejercicios')).map((entrada) => ({ params: { slug: entrada.id }, props: { entrada } }));
+}
+const { entrada } = Astro.props;
+const d = entrada.data;
+const e = EJERCICIOS.find((x) => x.id === d.ej);
+if (!e || e.slug !== entrada.id) throw new Error(`${entrada.id}: el archivo no coincide con el slug de ${d.ej} en datos.mjs`);
+const ant = EJERCICIOS[e.n - 2], sig = EJERCICIOS[e.n];
+const ruta = [['/', 'Inicio'], ['/ejercicios/', 'Ejercicios'], ['', e.t]];
+const concepto = await getEntry('articulos', d.concepto);
+const { Content } = await render(entrada);
+---
+<Base titulo={d.titulo} descripcion={d.descripcion} tipo="article" ruta={ruta} datos={[articulo(d, Astro.url.pathname)]}>
+  <main id="contenido" tabindex="-1" data-bloque={e.b}>
+    <div class="titular ej"><div class="ancho">
+      <Migas ruta={ruta} />
+      <div class="etiqueta">
+        <h1>{d.h1}</h1>
+        <dl>
+          <div><dt>Ejercicio</dt><dd>{e.n} de 10</dd></div>
+          <div><dt>Bloque</dt><dd>{BLOQUES[e.b]}</dd></div>
+          <div><dt>Respondes</dt><dd>{d.responde}</dd></div>
+        </dl>
+      </div>
+    </div></div>
+    <div class="hoja"><div class="ancho lectura una">
+      <article class="papel">
+        <p class="entrada">{d.lead}</p>
+        <p class="acciones"><a class="btn principal" href={`/cuaderno/#${e.hash}`}>Hacer este ejercicio</a><span class="suave">Gratis y sin registro. Tus respuestas no salen de tu navegador.</span></p>
+        <div class="prosa"><Content /></div>
+        <p class="firma">Inspirado en el capítulo {e.cap} de <cite>Hijos adultos de padres emocionalmente inmaduros</cite>, de Lindsay C. Gibson. Las preguntas y este texto son redacción propia. No es un diagnóstico ni reemplaza la terapia.</p>
+      </article>
+      <div class="despues">
+        <section class="sigue"><h2>Para entender el concepto</h2><ul><li><a href={`/${concepto.id}/`}>{concepto.data.h1}</a><p>{concepto.data.resumen}</p></li></ul></section>
+        <nav class="vecinos" aria-label="Otros ejercicios">
+          {ant ? <a href={`/ejercicios/${ant.slug}/`} data-bloque={ant.b}><small>Ejercicio {ant.n}</small>{ant.t}</a> : <a href="/ejercicios/"><small>Volver</small>Los 10 ejercicios</a>}
+          {sig ? <a href={`/ejercicios/${sig.slug}/`} data-bloque={sig.b}><small>Ejercicio {sig.n}</small>{sig.t}</a> : <a href="/ejercicios/"><small>Volver</small>Los 10 ejercicios</a>}
+        </nav>
+      </div>
+    </div></div>
+  </main>
+</Base>

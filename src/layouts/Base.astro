@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import besley from '@fontsource-variable/besley/files/besley-latin-wght-normal.woff2?url';
+import atkinson from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import { GOOGLE, IMAGEN, SITE_NAME } from '../consts.mjs';
+import { json, migas } from '../lib/datos-estructurados.mjs';
+const { titulo, descripcion, noindex = false, tipo = 'website', ruta, datos = [] } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+const imagen = new URL(IMAGEN.src, Astro.site).href;
+const nodos = ruta ? [...datos, migas(ruta, Astro.url.pathname)] : datos;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonica} />}
+    {GOOGLE && Astro.url.pathname === '/' && <meta name="google-site-verification" content={GOOGLE} />}
+    <meta property="og:type" content={tipo} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="es_LA" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    {!noindex && <meta property="og:url" content={canonica} />}
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content={IMAGEN.ancho} />
+    <meta property="og:image:height" content={IMAGEN.alto} />
+    <meta property="og:image:alt" content={IMAGEN.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content={imagen} />
+    <meta name="twitter:image:alt" content={IMAGEN.alt} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icono.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/icono.png" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1a3a80" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b3773" />
+    <link rel="preload" href={besley} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={atkinson} as="font" type="font/woff2" crossorigin />
+    {nodos.length > 0 && <script is:inline type="application/ld+json" set:html={json(nodos)} />}
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <Cabecera />
+    <slot />
+    <Pie />
+  </body>
+</html>

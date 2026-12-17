@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Bloques from '../components/Bloques.astro';
+import '../styles/paginas.css';
+import { LIBRO } from '../consts.mjs';
+import { sitio } from '../lib/datos-estructurados.mjs';
+const descripcion = 'Ejercicios gratis y privados para hijos adultos de padres emocionalmente inmaduros. Entiende tu historia, tus patrones y cómo elegir mejores vínculos.';
+const art = (await getCollection('articulos')).sort((a, b) => a.data.orden - b.data.orden);
+const ejemplo = [['Reactividad emocional', 88], ['Poca empatía', 63], ['Egocentrismo', 33], ['Rigidez y poca autorreflexión', 50]];
+---
+<Base titulo="Hijos adultos de padres emocionalmente inmaduros: ejercicios" descripcion={descripcion} datos={[sitio(descripcion)]}>
+  <main id="contenido" tabindex="-1" class="home">
+    <section class="tapa">
+      <div class="ancho">
+        <div class="cuaderno-abierto">
+          <div class="pag">
+            <h1>Ejercicios para hijos adultos de padres emocionalmente inmaduros</h1>
+            <p class="lead">Si creciste cuidando el ánimo de los demás, aquí puedes mirar lo tuyo. Diez ejercicios para entender de dónde vienes y qué quieres hacer distinto.</p>
+            <p class="acciones"><a class="btn principal" href="/cuaderno/">Empezar gratis</a><a class="enlace-c" href="/que-es-un-padre-emocionalmente-inmaduro/">¿Qué es un padre emocionalmente inmaduro?</a></p>
+            <p class="priv"><Icono n="candado" /><span>Sin registro. Tus respuestas no salen de tu navegador.</span></p>
+          </div>
+          <figure class="pag ejemplo" data-bloque="padres">
+            <figcaption>Ejemplo de un resultado</figcaption>
+            <p class="res-t">Mamá<br />Inmadurez emocional: moderada</p>
+            {ejemplo.map(([l, p]) => <div class="medidor"><div><span>{l}</span><b>{p} %</b></div><i style={`--p:${p}%`}></i></div>)}
+            <p class="nota-m">«No se trata de culpar a nadie, sino de dejar de leer como fallas tuyas cosas que venían de su límite».</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="hoja franja-h"><div class="ancho dos-c">
+      <div><h2>¿Te suena?</h2><p class="lead">No hace falta haber tenido una infancia terrible. A veces solo faltó alguien que se quedara cuando estabas triste.</p></div>
+      <ul class="renglones">
+        <li>Notas el ánimo de una sala antes de notar el tuyo.</li>
+        <li>Dices «no pasa nada» y sí pasa.</li>
+        <li>Te cuesta pedir ayuda, pero todos te la piden a ti.</li>
+        <li>Hablar con tu madre o tu padre te deja sin energía.</li>
+        <li>Sigues esperando que un día lo entiendan.</li>
+      </ul>
+    </div></section>
+
+    <section class="lisa"><div class="ancho">
+      <h2>Cómo funciona</h2>
+      <ol class="pasos">
+        <li><h3>Respondes a tu ritmo</h3><p>Marcas frases y completas otras. Puedes cerrar la página y seguir otro día desde el mismo navegador.</p></li>
+        <li><h3>Ves tus patrones</h3><p>El cuaderno reúne tus respuestas y te muestra qué se repite, con palabras simples y sin etiquetas clínicas.</p></li>
+        <li><h3>Eliges algo para practicar</h3><p>Terminas con uno o dos hábitos concretos. Si quieres, también con un texto para seguir conversando con una IA o llevar a terapia.</p></li>
+      </ol>
+    </div></section>
+
+    <section class="hoja franja-h"><div class="ancho lista-ej">
+      <h2>Los 10 ejercicios</h2>
+      <p class="lead">Van de quienes te criaron a las relaciones que eliges hoy. Puedes seguir el orden o empezar por el que más te llame.</p>
+      <Bloques />
+    </div></section>
+
+    <section class="privada"><div class="ancho dos-c">
+      <div><h2>Lo que escribes es tuyo</h2><p class="lead">Este tema es íntimo, así que el sitio está hecho para no saber nada de ti.</p></div>
+      <ul class="renglones">
+        <li>Tus respuestas se guardan solo en tu navegador. No se envían a ningún servidor.</li>
+        <li>No usamos cookies ni publicidad.</li>
+        <li>No pedimos correo, nombre ni cuenta.</li>
+        <li>Puedes borrar todo con un botón, cuando quieras.</li>
+      </ul>
+      <p><a href="/privacidad/">Cómo cuidamos tu privacidad</a></p>
+    </div></section>
+
+    <section class="lisa"><div class="ancho">
+      <h2>Para entender mejor</h2>
+      <ul class="lecturas">{art.map((a) => <li><a href={`/${a.id}/`}>{a.data.h1}</a><p>{a.data.resumen}</p></li>)}</ul>
+    </div></section>
+
+    <section class="hoja franja-h"><div class="ancho dos-c">
+      <div><h2>De dónde viene</h2></div>
+      <div class="prosa">
+        <p>El cuaderno está inspirado en <cite>{LIBRO.titulo}</cite>, de la psicóloga clínica {LIBRO.autora}. Las preguntas y los textos son redacción propia, y este proyecto no tiene relación con la autora ni con la editorial. Si el tema te toca, <a href={LIBRO.comprar} rel="noopener">el libro original</a> va mucho más a fondo.</p>
+        <p><strong>No es un diagnóstico ni reemplaza la terapia.</strong> Algunos ejercicios pueden remover. Haz pausas y, si puedes, habla con alguien de confianza o con un profesional.</p>
+        <p class="acciones"><a class="btn principal" href="/cuaderno/">Empezar gratis</a></p>
+      </div>
+    </div></section>
+  </main>
+</Base>

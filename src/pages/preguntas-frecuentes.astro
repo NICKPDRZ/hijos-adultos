@@ -1,0 +1,11 @@
+---
+import Simple from '../layouts/Simple.astro';
+import { faq } from '../lib/datos-estructurados.mjs';
+import { PREGUNTAS } from '../lib/preguntas.mjs';
+---
+<Simple titulo="Preguntas frecuentes | Hijos Adultos" descripcion="Respuestas sobre el cuaderno y los padres emocionalmente inmaduros: si es gratis, quién ve tus datos, si es un diagnóstico y si un padre puede cambiar." datos={[faq(PREGUNTAS)]} corto="Preguntas frecuentes" h1="Preguntas frecuentes" lead="Sobre el cuaderno, tus datos y los padres emocionalmente inmaduros.">
+  {PREGUNTAS.map(([g, qs]) => <>
+    <h2>{g}</h2>
+    {qs.map((q) => <><h3>{q.p}</h3>{q.r.map((t) => <p>{t}{q.enlace && <> <a href={q.enlace[0]} rel={q.enlace[0].startsWith('http') ? 'noopener' : undefined}>{q.enlace[1]}</a></>}</p>)}</>)}
+  </>)}
+</Simple>

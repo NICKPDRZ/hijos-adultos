@@ -1,0 +1,75 @@
+/* Portada: el cuaderno forrado */
+.portada { background: var(--azul); color: #fff; box-shadow: inset 8px 0 0 var(--azul-o); padding-top: clamp(1.75rem, 5vw, 4rem); overflow: hidden; }
+.portada :focus-visible { outline-color: var(--accion); }
+.portada .dos { display: grid; gap: 1.75rem; align-items: center; }
+.etiqueta { background: var(--etiqueta); color: var(--etiqueta-tinta); border-radius: 8px; padding: clamp(1.6rem, 4vw, 2.6rem) clamp(1.35rem, 4vw, 2.4rem); position: relative; }
+.etiqueta::before { content: ''; position: absolute; inset: 8px; border: 2px solid #234a9c; border-radius: 4px; pointer-events: none; }
+.etiqueta h1 { font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.9rem); }
+.etiqueta dl { margin: 1.4rem 0 0; }
+.etiqueta dl div { display: grid; grid-template-columns: 6rem 1fr; gap: .5rem; border-bottom: 1px solid #93a0b8; padding: .5rem 0 .3rem; }
+.etiqueta dt { color: var(--etiqueta-2); }
+.etiqueta dd { margin: 0; }
+.portada .texto { display: grid; gap: 1.1rem; justify-items: start; font-size: 1.1875rem; }
+.portada .texto p { max-width: 42ch; }
+.portada .texto .priv { font-size: 1.0625rem; display: flex; gap: .6rem; align-items: flex-start; }
+.portada .texto .priv svg { margin-top: .2em; }
+.separadores { list-style: none; padding: 0; margin: clamp(1.75rem, 5vw, 3.5rem) auto 0; display: flex; gap: .3rem; }
+.separadores li { flex: 1; }
+.separadores a { height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 3.5rem; padding: .5rem .35rem; border-radius: 8px 8px 0 0; background: var(--tema); color: var(--tema-sobre); text-decoration: none; font-weight: 650; font-size: clamp(.875rem, .8rem + .4vw, 1.0625rem); line-height: 1.2; }
+.separadores li[data-bloque='padres'] a { background: #dce6f8; color: #16213a; }
+@media (hover: hover) and (pointer: fine) { .separadores a:hover { text-decoration: underline; } }
+
+/* Hoja cuadriculada */
+.hoja { background-color: var(--papel); background-image: linear-gradient(var(--cuadro) 1px, transparent 1px), linear-gradient(90deg, var(--cuadro) 1px, transparent 1px); background-size: 22px 22px; }
+.inicio-hoja { padding: clamp(2.25rem, 6vw, 4.5rem) 0; }
+.inicio-hoja .ancho { display: grid; gap: clamp(2rem, 5vw, 3.25rem); }
+.panel { background: var(--panel); border: 1px solid var(--linea); border-radius: 10px; padding: clamp(1.15rem, 4vw, 1.9rem); min-width: 0; }
+.panel h2 { font-size: 1.375rem; }
+.panel p + p { margin-top: .75rem; }
+.panel h2 + p, .panel h3 + p { margin-top: .5rem; }
+.suave { color: var(--tinta-2); }
+.chico { font-size: .9375rem; line-height: 1.5; }
+.lado { display: grid; gap: 1.25rem; align-items: start; }
+.lista-ej h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); }
+.lista-ej .bloques { display: grid; gap: 1.5rem 2.5rem; margin-top: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+.lista-ej h3 { font-size: 1.125rem; display: inline-block; background: var(--tema); color: var(--tema-sobre); padding: .4rem .8rem; border-radius: 6px 6px 0 0; }
+.lista-ej ol { list-style: none; padding: 0; background: var(--panel); border: 1px solid var(--linea); border-top: 3px solid var(--tema); }
+.lista-ej li + li { border-top: 1px solid var(--linea); }
+.lista-ej li a { display: grid; grid-template-columns: 2rem 1fr; padding: .8rem .9rem; text-decoration: none; color: var(--tinta); }
+.lista-ej li b { font-weight: 700; display: block; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.lista-ej .n { font: 600 1.0625rem/1.6 var(--titulo); color: var(--tema-t); }
+
+/* Piezas compartidas */
+.aviso { background: var(--cuadro); border: 1px solid var(--linea); border-radius: 8px; padding: .85rem 1rem; line-height: 1.5; }
+.acciones { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; }
+.medidor { margin-top: .85rem; }
+.medidor div { display: flex; justify-content: space-between; gap: 1rem; line-height: 1.35; }
+.medidor b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.medidor i { display: block; height: .75rem; margin-top: .35rem; border: 1px solid var(--control); border-radius: 3px; background: var(--papel); overflow: hidden; }
+.medidor i::before { content: ''; display: block; height: 100%; width: var(--p); background: var(--tema); }
+@media (prefers-color-scheme: dark) { .medidor i::before, .eje b { background: var(--tema-t); } }
+.eje { position: relative; height: 2.25rem; margin: 1.1rem .75rem 0; background: linear-gradient(var(--control), var(--control)) 0 50% / 100% 2px no-repeat; }
+.eje::before { content: ''; position: absolute; left: 50%; top: .35rem; bottom: .35rem; width: 2px; background: var(--control); }
+.eje b { position: absolute; top: 50%; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--tema); border: 3px solid var(--panel); outline: 2px solid var(--tema-t); transform: translate(-50%, -50%); }
+dialog { border: 0; border-radius: 12px; padding: 1.5rem; width: min(100% - 2rem, 27rem); background: var(--panel); color: var(--tinta); }
+dialog::backdrop { background: #0b1020a6; }
+dialog h2 { font-size: 1.375rem; }
+dialog p { margin-top: .6rem; }
+dialog .acciones { justify-content: flex-end; margin-top: 1.35rem; }
+@media (min-width: 62rem) {
+  .portada { box-shadow: inset 14px 0 0 var(--azul-o); }
+  .portada .dos { grid-template-columns: 1.15fr 1fr; gap: 3.5rem; }
+}
+/* Alto contraste de Windows: ahí se pierden los fondos, así que lo elegido y los medidores usan colores del sistema. */
+@media (forced-colors: active) {
+  .esc label:has(:checked), .quien button[aria-pressed='true'], .indice button.ir[aria-current] { background: Highlight; color: HighlightText; border-color: Highlight; forced-color-adjust: none; }
+  .medidor i::before, .avance i, .eje b { background: CanvasText; forced-color-adjust: none; }
+  .eje { border-top: 1px solid CanvasText; }
+  .indice .est[data-e='listo'] { background: CanvasText; color: Canvas; forced-color-adjust: none; }
+}
+.etiqueta dl div { grid-template-columns: minmax(0, 6rem) minmax(0, 1fr); }
+@media (max-width: 18rem) { .etiqueta dl div { grid-template-columns: minmax(0, 1fr); gap: 0; } .separadores { flex-wrap: wrap; } .separadores li { flex: 1 1 40%; } }
+/* Celular con la letra del sistema muy grande */
+.lado, .inicio-hoja .ancho { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 62rem) { .lado { grid-template-columns: 1fr 1fr; } }
+.portada .dos > * { min-width: 0; }

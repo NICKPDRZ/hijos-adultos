@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icono from '../../components/Icono.astro';
+import '../../styles/cuaderno.css';
+import { BLOQUES, EJERCICIOS } from '../../lib/datos.mjs';
+const grupos = Object.entries(BLOQUES).map(([id, nombre]) => ({ id, nombre, ej: EJERCICIOS.filter((e) => e.b === id) }));
+---
+<Base ruta={[['/', 'Inicio'], ['', 'Cuaderno']]} titulo="Cuaderno de ejercicios gratis y privado | Hijos Adultos" descripcion="Cuaderno gratuito con 10 ejercicios para hijos adultos de padres emocionalmente inmaduros. Sin registro: tus respuestas no salen de tu navegador.">
+  <main id="contenido" tabindex="-1">
+    <p class="aviso borrado" role="status" id="estado" hidden></p>
+    <div id="portada">
+      <section class="portada">
+        <div class="ancho dos">
+          <div class="etiqueta">
+            <h1>Cuaderno de ejercicios para entender tu infancia</h1>
+            <dl>
+              <div><dt>Materia</dt><dd>De dónde vengo</dd></div>
+              <div><dt>Hojas</dt><dd>10 ejercicios</dd></div>
+              <div><dt>Lo lee</dt><dd>Solo tú</dd></div>
+            </dl>
+          </div>
+          <div class="texto">
+            <p>Para hijos adultos de padres emocionalmente inmaduros. Primero miras a quienes te criaron; después, qué repites hoy y cómo elegir mejores vínculos.</p>
+            <a class="btn principal" href="#e1" id="empezar">Empezar el cuaderno</a>
+            <p class="priv"><Icono n="candado" /><span>Tus respuestas se guardan solo en este navegador. No se envían a ningún servidor.</span></p>
+          </div>
+        </div>
+        <ul class="separadores ancho" aria-label="Partes del cuaderno">
+          {grupos.map((g) => <li data-bloque={g.id}><a href={`#${g.ej[0].hash}`}>{g.nombre}</a></li>)}
+        </ul>
+      </section>
+      <div class="hoja inicio-hoja">
+        <div class="ancho">
+          <noscript><p class="aviso">El cuaderno necesita JavaScript para guardar tus respuestas y calcular los resultados. Actívalo en tu navegador para usarlo.</p></noscript>
+          <div class="lado">
+            <section class="panel" id="figuras"><h2>¿A quién vas a evaluar?</h2><p>Puedes incluir a padrastros, madrastras, abuelos u otra persona que te crió.</p></section>
+            <section class="panel">
+              <h2>Cómo responder</h2>
+              <p><b>No</b>: no lo describe. <b>A veces</b>: pasaba de vez en cuando. <b>Sí, claro</b>: era un patrón.</p>
+              <p>Ve a tu ritmo. Puedes cerrar la página y volver otro día desde el mismo navegador.</p>
+              <p>Al terminar verás tus resultados y un texto listo para pegar en ChatGPT, Claude, Gemini u otra IA, si quieres seguir explorando.</p>
+              <p><a href="/ejercicios/">Lee qué explora cada ejercicio</a> antes de empezar, si lo prefieres.</p>
+              <p class="aviso">Esto no es un diagnóstico ni reemplaza la terapia. Si algo te remueve mucho, haz una pausa y, si puedes, háblalo con un psicólogo o una psicóloga.</p>
+            </section>
+          </div>
+          <section class="lista-ej">
+            <h2>Los 10 ejercicios</h2>
+            <div class="bloques">
+              {grupos.map((g) => (
+                <div data-bloque={g.id}>
+                  <h3>{g.nombre}</h3>
+                  <ol>{g.ej.map((e) => <li><a href={`#${e.hash}`}><span class="n">{e.n}</span><span><b>{e.t}</b>{e.que}</span></a></li>)}</ol>
+                </div>
+              ))}
+            </div>
+          </section>
+          <p class="guardado"><span data-guardado>Tus respuestas se guardan solo en este navegador.</span><button class="enlace" type="button" data-a="borrar">Borrar todos mis datos</button></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="app" hidden>
+      <div class="franja">
+        <div class="ancho">
+          <p id="donde"></p>
+          <button class="abrir" type="button" popovertarget="indice"><Icono n="indice" />Índice</button>
+        </div>
+        <div class="avance" aria-hidden="true"><i id="barra"></i></div>
+      </div>
+      <div class="hoja">
+        <div class="ancho cuerpo">
+          <nav class="indice" id="indice" popover aria-label="Ejercicios">
+            <div class="cerrar"><b>Índice</b><button class="btn" type="button" popovertarget="indice" popovertargetaction="hide"><Icono n="cerrar" />Cerrar</button></div>
+            <div id="indice-lista"></div>
+          </nav>
+          <div>
+            <div id="paso"></div>
+            <p class="guardado"><span data-guardado>Guardado solo en este navegador.</span><button class="enlace" type="button" data-a="borrar">Borrar todos mis datos</button></p>
+          </div>
+        </div>
+      </div>
+      <div class="mover"><div class="ancho"><button class="btn" type="button" id="ant">Anterior</button><p id="cuenta"></p><button class="btn fuerte" type="button" id="sig">Siguiente</button></div></div>
+    </div>
+    <dialog id="borrar" aria-labelledby="borrar-t">
+      <h2 id="borrar-t">¿Borrar todas tus respuestas?</h2>
+      <p>Se eliminarán de este navegador y no podrás recuperarlas.</p>
+      <form method="dialog" class="acciones"><button class="btn" value="no" autofocus>Conservar</button><button class="btn peligro" value="si">Borrar todo</button></form>
+    </dialog>
+  </main>
+  <script>
+    import '../../scripts/cuaderno.js';
+  </script>
+</Base>

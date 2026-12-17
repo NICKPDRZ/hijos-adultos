@@ -1,0 +1,12 @@
+---
+import { LINEAS, REVISADO } from '../lib/ayuda.mjs';
+const fecha = new Date(REVISADO + 'T12:00:00Z').toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<section class="ayuda" aria-labelledby="ayuda-t">
+  <h2 id="ayuda-t">Si estás en crisis, pide ayuda ahora</h2>
+  <p>Estas líneas atienden gratis, todos los días. Si hay peligro inmediato, llama al número de emergencias de tu país.</p>
+  <ul>
+    {LINEAS.map((l) => <li>{l.pais}<br /><a class="num" href={`tel:${l.tel}`}>{l.num}</a><small>{l.que} <a href={l.fuente} rel="noopener" aria-label={`Fuente de la línea de ${l.pais}`}>Fuente</a></small></li>)}
+  </ul>
+  <p><small>Números revisados el {fecha}.</small></p>
+</section>

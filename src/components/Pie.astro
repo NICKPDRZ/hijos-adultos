@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import Ayuda from './Ayuda.astro';
+import { AUTOR, AUTOR_URL, LIBRO, SITE_NAME } from '../consts.mjs';
+const art = (await getCollection('articulos')).sort((a, b) => a.data.orden - b.data.orden);
+---
+<footer class="pie">
+  <div class="ancho">
+    <Ayuda />
+    <nav class="enlaces" aria-label="Pie de página">
+      <div><h2>Practicar</h2><ul><li><a href="/cuaderno/">Cuaderno de ejercicios</a></li><li><a href="/ejercicios/">Los 10 ejercicios</a></li></ul></div>
+      <div><h2>Entender</h2><ul>{art.map((a) => <li><a href={`/${a.id}/`}>{a.data.corto}</a></li>)}</ul></div>
+      <div><h2>El sitio</h2><ul><li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li><li><a href="/privacidad/">Privacidad</a></li><li><a href="/aviso-legal/">Aviso legal</a></li></ul></div>
+    </nav>
+    <div class="legal">
+      <p>Este sitio no diagnostica ni reemplaza la terapia. Es una herramienta gratuita de autoconocimiento.</p>
+      <p>Proyecto independiente{AUTOR !== SITE_NAME && <> de {AUTOR_URL ? <a href={AUTOR_URL} rel="me">{AUTOR}</a> : AUTOR}</>}, inspirado en <cite>{LIBRO.titulo}</cite>, de {LIBRO.autora}. No tiene relación con la autora ni con la editorial. <a href={LIBRO.comprar} rel="noopener">Comprar el libro original</a></p>
+    </div>
+  </div>
+</footer>

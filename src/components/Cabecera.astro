@@ -1,0 +1,19 @@
+---
+import Icono from './Icono.astro';
+import { MENU, SITE_NAME } from '../consts.mjs';
+const aqui = Astro.url.pathname;
+const en = (h) => (aqui === h ? 'page' : h !== '/' && aqui.startsWith(h) ? 'true' : undefined);
+---
+<header class="sitio">
+  <div class="ancho">
+    <a class="marca" href="/" aria-current={en('/')}>{SITE_NAME}</a>
+    <button class="menu-b" type="button" popovertarget="menu"><Icono n="indice" />Menú</button>
+    <nav id="menu" class="menu" popover aria-label="Principal">
+      <div class="cerrar-m"><b>Menú</b><button class="btn" type="button" popovertarget="menu" popovertargetaction="hide"><Icono n="cerrar" />Cerrar</button></div>
+      <ul>
+        {MENU.map(([h, t]) => <li><a href={h} aria-current={en(h)}>{t}</a></li>)}
+        {aqui !== '/cuaderno/' && <li><a class="abre" href="/cuaderno/">Abrir el cuaderno</a></li>}
+      </ul>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,10 @@
+---
+// Invitación a hacer un ejercicio en el cuaderno.
+import { EJERCICIOS } from '../lib/datos.mjs';
+const { ej, titulo } = Astro.props;
+const e = EJERCICIOS.find((x) => x.id === ej);
+---
+<aside class="abrir-ej" data-bloque={e.b} aria-label={`Ejercicio ${e.n}`}>
+  <div><h2>{titulo ?? `Ejercicio ${e.n}: ${e.t}`}</h2><p>{e.que} Gratis, sin registro, y tus respuestas no salen de tu navegador.</p></div>
+  <p class="acciones"><a class="btn principal" href={`/cuaderno/#${e.hash}`}>Hacer este ejercicio</a>{!titulo && <a class="enlace-c" href={`/ejercicios/${e.slug}/`}>Leer cómo funciona</a>}</p>
+</aside>

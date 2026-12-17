@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Bloques from '../../components/Bloques.astro';
+import '../../styles/paginas.css';
+const detalle = Object.fromEntries((await getCollection('ejercicios')).map((e) => [e.data.ej, e.data.responde]));
+const ruta = [['/', 'Inicio'], ['', 'Ejercicios']];
+const guia = [
+  ['No sé si mis padres eran emocionalmente inmaduros', 'test-padres-emocionalmente-inmaduros', 'Empieza por el test de 15 frases'],
+  ['Siento que exagero cuando cuento mi infancia', 'dificultades-de-la-infancia', 'Mira cómo lo viviste tú'],
+  ['Me culpo de todo, o siempre termino discutiendo', 'estilo-de-afrontamiento', 'Descubre tu estilo de afrontamiento'],
+  ['Hay alguien con quien me siento pequeño o pequeña', 'salir-del-rol', 'Trabaja en salir de ese rol'],
+  ['No sé si una relación me hace bien', 'madurez-emocional-de-otros', 'Evalúa qué tan recíproca es'],
+];
+---
+<Base titulo="Los 10 ejercicios del cuaderno, explicados | Hijos Adultos" ruta={ruta} descripcion="Diez ejercicios gratis para hijos adultos de padres emocionalmente inmaduros: tests breves, escritura guiada y hábitos. Elige por dónde empezar.">
+  <main id="contenido" tabindex="-1">
+    <div class="titular"><div class="ancho">
+      <Migas ruta={ruta} />
+      <h1>Los 10 ejercicios, explicados uno por uno</h1>
+      <p class="lead">Para hijos adultos de padres emocionalmente inmaduros. Cada uno tiene una página que explica qué explora, cómo responder y cómo leer lo que aparece. Para hacerlo, se abre en el cuaderno.</p>
+    </div></div>
+    <div class="hoja franja-h"><div class="ancho una-c">
+      <section><h2>¿Por dónde empezar?</h2>
+        <ul class="guia">{guia.map(([s, slug, t]) => <li><span>«{s}»</span><a href={`/ejercicios/${slug}/`}>{t}</a></li>)}</ul>
+        <p class="suave">Si nada te llama en especial, sigue el orden: cada ejercicio prepara el siguiente.</p>
+      </section>
+      <section class="lista-ej"><h2>Todos los ejercicios</h2><Bloques detalle={detalle} /></section>
+      <section class="papel">
+        <h2>Antes de empezar</h2>
+        <div class="prosa">
+          <p>Los ejercicios 1, 2, 3, 5 y 9 son listas de frases que marcas con «No», «A veces» o «Sí, claro». Los ejercicios 4, 6, 7 y 8 son de escritura. En el 10 eliges hábitos.</p>
+          <p>Los de escritura piden más calma, sobre todo el 8. No los hagas todos de una vez. Tus respuestas quedan guardadas en tu navegador y puedes volver cuando quieras.</p>
+          <p>Ninguno es un diagnóstico ni reemplaza la terapia.</p>
+        </div>
+        <p class="acciones"><a class="btn principal" href="/cuaderno/">Abrir el cuaderno</a></p>
+      </section>
+    </div></div>
+  </main>
+</Base>
