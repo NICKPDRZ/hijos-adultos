@@ -28,13 +28,13 @@ Desde ahí, cada cambio que subas a `main` se publica automáticamente. El plan 
 
 El nombre del proyecto define la dirección. Si `hijosadultos` está ocupado, Cloudflare te dará otra. En ese caso, cambia `SITE_URL` en `src/consts.mjs` por la dirección real, sin barra final, y sube el cambio. Si no lo haces, Google recibirá direcciones equivocadas.
 
-## 2. Activar las estadísticas sin cookies
+## 2. Estadísticas sin cookies
 
-1. En **Workers & Pages**, abre el proyecto.
-2. Entra a **Metrics** y pulsa **Enable** en Web Analytics.
-3. Vuelve a publicar: se activa en el siguiente despliegue.
+Ya están activas con Cloudflare Web Analytics. Para verlas, entra a **Web Analytics** en el panel de Cloudflare y elige el sitio.
 
-La página de privacidad ya lo explica. Si decides no usarlo, borra la sección «Estadísticas de visitas» de `src/pages/privacidad.astro`.
+- **No uses el botón Enable de Metrics** en el proyecto de Pages: pondría el medidor también en el cuaderno, donde prometemos no medir nada. La política de seguridad lo bloquearía, pero es mejor no activarlo.
+- El identificador está en `MEDICION`, dentro de `src/consts.mjs`. Si cambias de dominio, agrega el sitio nuevo en **Web Analytics** → **Add a site** y copia ahí su `token`.
+- Para apagarlas, deja `MEDICION` vacío y borra la sección «Estadísticas de visitas» de `src/pages/privacidad.astro`.
 
 ## 3. Dominio propio (opcional)
 
@@ -85,5 +85,5 @@ La página de privacidad ya lo explica. Si decides no usarlo, borra la sección 
 |---|---|
 | Falla la publicación | El registro del despliegue en Cloudflare. Luego ejecuta `npm ci` y `npm test` en tu computador |
 | Publicaste un error | En **Deployments**, abre el menú de tres puntos de una versión anterior y elige **Rollback to this deployment** |
-| No hay estadísticas | Que hayas vuelto a publicar después de activarlas. Los bloqueadores de anuncios también las ocultan |
+| No hay estadísticas | Que `MEDICION` coincida con el `token` del sitio en Web Analytics. Los bloqueadores de anuncios también las ocultan |
 | Google muestra otra dirección | `SITE_URL` en `src/consts.mjs` |

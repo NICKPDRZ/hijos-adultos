@@ -13,7 +13,7 @@ Sitio público, gratuito y en español (Chile y Latinoamérica, tuteo) para adul
 ## Reglas globales
 - Clave de localStorage `gibson-cuaderno-v1` y forma del estado: intactas.
 - Los cálculos deben dar lo mismo que el cuaderno original (`tests/golden.json`).
-- Las respuestas nunca salen del navegador. Cero cookies, cero recursos de terceros (salvo Cloudflare Web Analytics, que no usa cookies).
+- Las respuestas nunca salen del navegador. Cero cookies, cero recursos de terceros (salvo Cloudflare Web Analytics, que no usa cookies y nunca se carga en el cuaderno).
 - Ningún texto copiado del libro. Las preguntas son redacción propia.
 - Contraste AA, foco visible, teclado completo, modo oscuro, pensado primero para el celular.
 - Ninguna línea de crisis sin fuente oficial.

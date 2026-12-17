@@ -4,11 +4,14 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { EJERCICIOS } from '../src/lib/datos.mjs';
 import { LINEAS } from '../src/lib/ayuda.mjs';
-import { SITE_URL } from '../src/consts.mjs';
+import { MEDICION, SITE_URL } from '../src/consts.mjs';
 
+// Única excepción a «nada de terceros»: el medidor sin cookies, que nunca va en el cuaderno.
+const MEDIDOR = /<script type="module" src="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js"[^>]*><\/script>/g;
 const D = new URL('../dist/', import.meta.url);
 const paginas = readdirSync(D, { recursive: true }).map((f) => f.replaceAll('\\', '/')).filter((f) => f.endsWith('.html'))
-  .map((f) => ({ f, ruta: '/' + f.replace(/index\.html$/, ''), html: readFileSync(new URL(f, D), 'utf8') }));
+  .map((f) => ({ f, ruta: '/' + f.replace(/index\.html$/, ''), html: readFileSync(new URL(f, D), 'utf8') }))
+  .map((p) => ({ ...p, medidores: p.html.match(MEDIDOR)?.length ?? 0, html: p.html.replace(MEDIDOR, '') }));
 const dec = (s) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const uno = (h, re) => dec(h.match(re)?.[1] ?? '');
 const titulo = (p) => uno(p.html, /<title>(.*?)<\/title>/s);
@@ -69,6 +72,13 @@ test('privacidad: sin recursos de terceros y JavaScript solo donde hace falta', 
   }
 });
 
+test('el cuaderno no se mide; el resto, una sola vez', () => {
+  for (const p of paginas) {
+    assert.equal(p.medidores, MEDICION && p.ruta !== '/cuaderno/' ? 1 : 0, p.f);
+    assert.ok(!p.html.includes('cloudflareinsights'), p.f);
+  }
+});
+
 test('avisos, ayuda en crisis y libro en todas las páginas', () => {
   for (const p of paginas) {
     assert.match(p.html, /no diagnostica ni reemplaza la terapia/, p.f);
@@ -122,12 +132,19 @@ test('sitemap y robots.txt', () => {
 });
 
 test('cabeceras de seguridad: nada puede enviarse a otros sitios', () => {
-  const csp = readFileSync(new URL('_headers', D), 'utf8').match(/Content-Security-Policy: (.*)/)[1];
-  const regla = (n) => csp.split(';').map((x) => x.trim().split(' ')).find((x) => x[0] === n)?.slice(1);
-  assert.deepEqual(regla('default-src'), ["'none'"]);
-  assert.deepEqual(regla('connect-src'), ["'self'", 'https://cloudflareinsights.com']);
-  assert.deepEqual(regla('script-src'), ["'self'", 'https://static.cloudflareinsights.com']);
-  assert.deepEqual(regla('form-action'), ["'none'"]);
+  const archivo = readFileSync(new URL('_headers', D), 'utf8').replace(/\r/g, '');
+  const bloque = (ruta) => archivo.split(/\n(?=\/)/).find((b) => b.startsWith(ruta + '\n'));
+  const regla = (ruta, n) => bloque(ruta).match(/^  Content-Security-Policy: (.*)/m)[1].split(';').map((x) => x.trim().split(' ')).find((x) => x[0] === n)?.slice(1);
+  for (const r of ['/*', '/cuaderno/*']) {
+    assert.deepEqual(regla(r, 'default-src'), ["'none'"]);
+    assert.deepEqual(regla(r, 'form-action'), ["'none'"]);
+    const extra = (u) => (r === '/*' ? [u] : []);
+    assert.deepEqual(regla(r, 'connect-src'), ["'self'", ...extra('https://cloudflareinsights.com')]);
+    assert.deepEqual(regla(r, 'script-src'), ["'self'", ...extra('https://static.cloudflareinsights.com')]);
+  }
+  // Sin quitar antes la general, Cloudflare uniría las dos cabeceras.
+  assert.match(bloque('/cuaderno/*'), /^  ! Content-Security-Policy$/m);
+  assert.match(bloque('/cuaderno/*'), /^  Referrer-Policy: no-referrer$/m);
   // La política bloquea scripts en línea: ninguna página puede depender de ellos.
   for (const p of paginas) for (const [t] of p.html.matchAll(/<script\b[^>]*>/g)) assert.match(t, /ld\+json|src="\/_astro\//, p.f);
 });

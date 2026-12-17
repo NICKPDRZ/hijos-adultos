@@ -4,7 +4,7 @@ import besley from '@fontsource-variable/besley/files/besley-latin-wght-normal.w
 import atkinson from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
-import { GOOGLE, IMAGEN, SITE_NAME } from '../consts.mjs';
+import { GOOGLE, IMAGEN, MEDICION, SITE_NAME } from '../consts.mjs';
 import { json, migas } from '../lib/datos-estructurados.mjs';
 const { titulo, descripcion, noindex = false, tipo = 'website', ruta, datos = [] } = Astro.props;
 const canonica = new URL(Astro.url.pathname, Astro.site).href;
@@ -49,5 +49,6 @@ const nodos = ruta ? [...datos, migas(ruta, Astro.url.pathname)] : datos;
     <Cabecera />
     <slot />
     <Pie />
+    {MEDICION && import.meta.env.PROD && !Astro.url.pathname.startsWith('/cuaderno') && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: MEDICION })}></script>}
   </body>
 </html>

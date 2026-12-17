@@ -3,7 +3,8 @@
 Sitio gratuito en español con diez ejercicios de autoconocimiento para personas que crecieron con padres emocionalmente inmaduros. Está inspirado en el libro de Lindsay C. Gibson, *Hijos adultos de padres emocionalmente inmaduros*, y no es material oficial. No es un diagnóstico ni reemplaza la terapia.
 
 - **Privado:** las respuestas se guardan solo en el navegador de cada persona. No hay servidor, cuentas ni cookies.
-- **Estático:** hecho con [Astro](https://astro.build). Solo `/cuaderno/` y `/privacidad/` usan JavaScript.
+- **Estático:** hecho con [Astro](https://astro.build). Solo `/cuaderno/` y `/privacidad/` usan JavaScript propio.
+- **Estadísticas sin cookies:** Cloudflare Web Analytics, en todas las páginas menos en el cuaderno.
 
 ## Usarlo en tu computador
 
@@ -34,6 +35,7 @@ Abre la dirección que aparece en la terminal, normalmente `http://localhost:432
 | Preguntas frecuentes | `src/lib/preguntas.mjs` |
 | Líneas de ayuda en crisis | `src/lib/ayuda.mjs` |
 | Preguntas del cuaderno | `src/lib/datos.mjs` |
+| Estadísticas (`MEDICION`; vacío las apaga) | `src/consts.mjs` |
 | Cabeceras de seguridad | `public/_headers` |
 
 Al editar un artículo o un ejercicio, actualiza su fecha `actualizado`. En el resto de las páginas, cambia `ACTUALIZADO` en `src/consts.mjs`.

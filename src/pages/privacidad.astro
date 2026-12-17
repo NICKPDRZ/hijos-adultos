@@ -18,10 +18,11 @@ import { CONTACTO } from '../consts.mjs';
     <form method="dialog" class="acciones"><button class="btn" value="no" autofocus>Conservar</button><button class="btn peligro" value="si">Borrar todo</button></form>
   </dialog>
   <h2 id="cookies">Cookies y rastreadores</h2>
-  <p>No usamos cookies. No hay publicidad, píxeles de redes sociales, mapas de calor ni contenido cargado desde otras empresas. Las fuentes de texto están alojadas en este mismo sitio.</p>
+  <p>No usamos cookies. No hay publicidad, píxeles de redes sociales, mapas de calor ni videos o contenidos de otras empresas. Las fuentes de texto están alojadas en este mismo sitio.</p>
   <h2 id="estadisticas">Estadísticas de visitas</h2>
-  <p>Para saber si el sitio es útil, la única herramienta de medición que usamos es Cloudflare Web Analytics. Según Cloudflare, <a href="https://www.cloudflare.com/web-analytics/" rel="noopener">no usa cookies ni almacenamiento local, y no identifica a las personas</a> por su dirección IP o su navegador.</p>
-  <p>Los datos que muestra son agregados: páginas visitadas, país, sitio de origen, tipo de dispositivo, navegador, sistema operativo y velocidad de carga. Puede mostrar que alguien abrió el cuaderno, pero nunca lo que respondió. Cloudflare publica <a href="https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/" rel="noopener">la lista completa</a> (en inglés).</p>
+  <p><strong>Dentro del cuaderno no medimos nada.</strong> Esa página no carga ninguna herramienta de estadísticas, y el sitio le indica a tu navegador que bloquee cualquier envío a otras empresas.</p>
+  <p>En el resto de las páginas usamos una sola herramienta, Cloudflare Web Analytics, para saber si el sitio es útil. Según Cloudflare, <a href="https://www.cloudflare.com/web-analytics/" rel="noopener">no usa cookies ni almacenamiento local, y no identifica a las personas</a> por su dirección IP o su navegador.</p>
+  <p>Con ella vemos datos agregados: páginas visitadas, país, sitio de origen, tipo de dispositivo, navegador, sistema operativo y velocidad de carga. Para medir esa velocidad, también puede recibir el nombre técnico del botón o enlace que tocaste. Cloudflare publica <a href="https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/" rel="noopener">la lista completa</a> (en inglés).</p>
   <h2 id="alojamiento">Alojamiento</h2>
   <p>El sitio está alojado en Cloudflare. Como cualquier servidor web, recibe datos técnicos, como tu dirección IP, para poder enviarte las páginas. Se rige por la <a href="https://www.cloudflare.com/es-es/privacypolicy/" rel="noopener">política de privacidad de Cloudflare</a>.</p>
   <h2 id="ia">Si copias tu texto a una IA</h2>
@@ -30,7 +31,7 @@ import { CONTACTO } from '../consts.mjs';
   <h2 id="enlaces">Enlaces a otros sitios</h2>
   <p>Enlazamos a la editorial del libro, a fuentes oficiales y a herramientas de IA. Al abrirlos, se aplican las reglas de esos sitios.</p>
   <h2 id="cambios">Cambios</h2>
-  <p>Si algo de esto cambia, lo diremos en esta página. Última actualización: 16 de diciembre de 2026.{CONTACTO && <> Para dudas sobre privacidad, escribe a <a href={CONTACTO.includes('@') ? `mailto:${CONTACTO}` : CONTACTO}>{CONTACTO}</a>.</>}</p>
+  <p>Si algo de esto cambia, lo diremos en esta página. Última actualización: 17 de diciembre de 2026.{CONTACTO && <> Para dudas sobre privacidad, escribe a <a href={CONTACTO.includes('@') ? `mailto:${CONTACTO}` : CONTACTO}>{CONTACTO}</a>.</>}</p>
 </Simple>
 <script>
   import { KEY } from '../lib/estado.mjs';
